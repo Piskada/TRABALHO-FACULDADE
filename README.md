@@ -16,4 +16,3 @@ Programa em Java que simula leilões de relíquias históricas entre o participa
 
 **Requisitos:** utilizar subprogramas e vetores unidimensionais, sem `String`, coleções ou orientação a objetos além da classe principal.
 
--- trabalho feito por Guilherme Piske e Arthur cunha!
