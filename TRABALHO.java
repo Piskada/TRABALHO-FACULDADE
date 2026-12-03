@@ -1,60 +1,65 @@
 import java.util.Scanner;
 
-// Falta fazer: subprograma da disputa, da mudança do crédito de uma rodada pra outra, o início do leilão e a mudança dos dados acumulados ao decorrer das rodadas
-
 // As partes que contém nota com A na frente foram feitas pelo Arthur, as com P foram feitas pelo Piske
+// As partes marcadas com ADICIONADO ou CORRIGIDO foram complementadas depois (com explicação ao lado de cada uma)
 // O programa deverá obrigatoriamente utilizar subprogramas para:
-// •	gerar os valores estimados das relíquias(FEITO);
-// •	gerar os lances do computador(FEITO);
-// •	inicializar a rodada de leilão;
-// •	realizar uma disputa;
-// •	atualizar os créditos disponíveis;
-// •	verificar se a rodada terminou;
-// •	outros a critério do programador.
+// 	gerar os valores estimados das relíquias(FEITO);
+// 	gerar os lances do computador(FEITO);
+// 	inicializar a rodada de leilão(FEITO);
+// 	realizar uma disputa(FEITO);
+// 	atualizar os créditos disponíveis(FEITO);
+// 	verificar se a rodada terminou(FEITO);
+// 	outros a critério do programador.
 
-public class TRABALHO {
+public class TrabalhoProjetoFinal {
 
-private static Scanner tec = new Scanner(System.in);
+    private static Scanner tec = new Scanner(System.in);
 
-// ===================== DEFINIÇÕES (Constantes e Estatísticas) =====================
+    // ===================== DEFINIÇÕES (Constantes e Estatísticas)
+    // =====================
 
-//A: Abaixo seguem as constantes, esses valores não mudam no decorrer do código, por isso já estão definidos aqui:
-static int reliquias = 10;
-static int creditosiniciais = 500;
-static int limitecreditos = 500;
-static int disputas = 5;
-static int bonusporderrota = 50;
+    // A: Abaixo seguem as constantes, esses valores não mudam no decorrer do
+    // código, por isso já estão definidos aqui:
+    static final int reliquias = 10;
+    static final int creditosiniciais = 500;
+    static final int limitecreditos = 500;
+    static final int disputas = 5;
+    static final int bonusporderrota = 50;
 
-//A: Aqui estão dados que são acumulados ao decorrer do jogo, e que também farão parte da saída de texto ao fim do jogo:
-static int totalleiloes = 0;
-static int totalreliquiasadquiridas = 0;
-static int totalDisputas = 0;
-static int totalVitorias = 0;
-static int maiorpatrimonio = 0;
-static int leiloesencerradossemcreditos = 0;
+    // A: Aqui estão dados que são acumulados ao decorrer do jogo, e que também
+    // farão parte da saída de texto ao fim do jogo:
+    static int totalleiloes = 0;
+    static int totalreliquiasadquiridas = 0;
+    static int totalDisputas = 0;
+    static int totalVitorias = 0;
+    static int maiorpatrimonio = 0;
+    static int leiloesencerradossemcreditos = 0;
+    static int patrimonioleilao = 0;
 
+    // ======================= SUBPROGRAMAS =======================
 
-// ======================= SUBPROGRAMAS =======================
-
-//P: Subprograma usado pra gerar um valor estimativo pra relíquia da rodada, seguindo a fórmula do enúnciado (int valor = (int)(Math.random() * 121) + 80)
-private void gerarValoresEstimados(int[] valores) {
-    for (int i = 0; i < reliquias; i++) {
-        int valor = (int)(Math.random() * 121) + 80;
-        valores[i] = valor;
+    // P: Subprograma usado pra gerar um valor estimativo pra relíquia da rodada,
+    // seguindo a fórmula do enúnciado (int valor = (int)(Math.random() * 121) + 80)
+    private static void gerarValoresEstimados(int[] valores) {
+        for (int i = 0; i < reliquias; i++) {
+            int valor = (int) (Math.random() * 121) + 80;
+            valores[i] = valor;
+        }
     }
-}
 
-//P: Subprograma usado pra gerar um lance aleatório pelo computador, seguindo a fórmula do enúnciado (int lance = (int)(Math.random() * 131) + 20)
-private int gerarLancesComputador(int[] lances) {
-    for (int i = 0; i < reliquias; i++) {
-        int lance = (int)(Math.random() * 131) + 20;
-        lances[i] = lance;
+    // P: Subprograma usado pra gerar um lance aleatório pelo computador, seguindo a
+    // fórmula do enúnciado (int lance = (int)(Math.random() * 131) + 20)
+    private static void gerarLancesComputador(int[] lances) {
+        for (int i = 0; i < reliquias; i++) {
+            int lance = (int) (Math.random() * 131) + 20;
+            lances[i] = lance;
+        }
     }
-    return creditosiniciais;
-}
 
-//A: Subprograma pra começar um novo leilão, os créditos serão disponibilizados, os valores também serão gerados=e todas as relíquias começam disponíveis
-private int inicializacao(int[] valores, int [] lances, boolean[] situacaoReliquia){
+    // A: Subprograma pra começar um novo leilão, os créditos serão
+    // disponibilizados, os valores também serão gerados=e todas as relíquias
+    // começam disponíveis
+    private static int inicializacao(int[] valores, int[] lances, boolean[] situacaoReliquia) {
         gerarValoresEstimados(valores);
         gerarLancesComputador(lances);
 
@@ -63,10 +68,11 @@ private int inicializacao(int[] valores, int [] lances, boolean[] situacaoReliqu
         }
 
         return creditosiniciais;
-}
+    }
 
-//A: Subprograma pra verificar se a relíquia ainda está disponível, além de estipular o valor estimado
-static int escolherReliquia(int[] valores, boolean[] situacaoReliquia) {
+    // A: Subprograma pra verificar se a relíquia ainda está disponível, além de
+    // estipular o valor estimado
+    static int escolherReliquia(int[] valores, boolean[] situacaoReliquia) {
         int posicao;
         boolean jaDisputada;
 
@@ -84,100 +90,130 @@ static int escolherReliquia(int[] valores, boolean[] situacaoReliquia) {
         return posicao;
     }
 
-//P:
-private void iniciarleilao (int[] reliquias, int[] lanceComputador, boolean[] situacaoReliquia) {
-
-    inicializacao(reliquias, lanceComputador, situacaoReliquia);
-    System.out.println("creditos: " + creditosiniciais);
-
-
-    do {
-        int posicao = escolherReliquia(reliquias, situacaoReliquia);
-        disputa(posicao, reliquias, lanceComputador, situacaoReliquia, creditosiniciais);
-
-    } while (disputas > 0 && creditosiniciais > 0);
-
-    if (disputas == 0) {
-        System.out.println("O leilão terminou! Você disputou todas as relíquias.");
-    } else if (creditosiniciais <= 0) {
-        System.out.println("O leilão terminou! Você ficou sem créditos.");
-        leiloesencerradossemcreditos++;
-    }
-    
-    
-
-        
-    
-
-
-}
-
-//P:
-private void creditosQuandoGanha(int creditos, int lance) {
-    creditosiniciais -= lance;
-    System.out.println("Créditos restantes: " + creditosiniciais);
-}
-
-
-//P:
-private void creditosQuandoPerde(int creditos, int lance) {
-    creditosiniciais += bonusporderrota;
-    
-    if (creditosiniciais > limitecreditos) {
-        creditosiniciais = limitecreditos;
+    // A: subprograma que verifica se o leilão terminou (5 disputas feitas OU
+    // créditos zerados).
+    private static boolean rodadaTerminou(int rodadas, int creditos) {
+        return rodadas >= disputas || creditos == 0;
     }
 
-    System.out.println("Créditos restantes: " + creditosiniciais);
-}
+    // P:
+    private static void iniciarleilao(int[] valores, int[] lanceComputador, boolean[] situacaoReliquia) {
 
+        int creditos = inicializacao(valores, lanceComputador, situacaoReliquia);
 
+        int rodadas = 0;
 
+        patrimonioleilao = 0;
 
-//P:
-private void disputa (int posicao, int[] reliquias, int[] lanceComputador, boolean[] situacaoReliquia, int creditosIniciais) {
-    
-    System.out.println("Você escolheu a relíquia " + posicao);
-    System.out.println("Valor estimado: " + reliquias[posicao]);
-    System.out.println("Creditos "+ creditosiniciais);
+        System.out.println("creditos: " + creditos);
 
-    System.out.println("Qual é o seu lance?");
-    int meuLance = tec.nextInt();
+        do {
+            int posicao = escolherReliquia(valores, situacaoReliquia);
 
-    if (meuLance > creditosiniciais || meuLance < 0) {
-        System.out.println("Você não tem créditos suficientes para fazer esse lance.");
-        iniciarleilao(reliquias, lanceComputador, situacaoReliquia);
-        
+            creditos = disputa(posicao, valores, lanceComputador, situacaoReliquia, creditos);
+
+            rodadas++;
+            System.out.println("Patrimônio acumulado: " + patrimonioleilao);
+            System.out.println();
+
+        } while (!rodadaTerminou(rodadas, creditos));
+
+        if (creditos == 0) {
+            System.out.println("O leilão terminou! Você ficou sem créditos.");
+        }
+        if (rodadas == disputas) {
+            System.out.println("O leilão terminou! Foram realizadas as " + disputas + " disputas.");
+        }
+
+        totalleiloes++;
+
+        if (patrimonioleilao > maiorpatrimonio) {
+            maiorpatrimonio = patrimonioleilao;
+        }
+
+        if (creditos == 0 && rodadas < disputas) {
+            leiloesencerradossemcreditos++;
+        }
     }
 
-    if (meuLance <= lanceComputador[posicao]) {
-        System.out.println("O computador venceu a disputa com um lance de " + lanceComputador[posicao]);
-        creditosQuandoPerde(creditosiniciais, meuLance);
+    // P:
+    private static int creditosQuandoGanha(int creditos, int lance) {
+        creditos = creditos - lance;
+        System.out.println("Créditos restantes: " + creditos);
+        return creditos;
+    }
+
+    // P:
+    private static int creditosQuandoPerde(int creditos, int lance) {
+        creditos = creditos + bonusporderrota;
+
+        if (creditos > limitecreditos) {
+            creditos = limitecreditos;
+        }
+
+        System.out.println("Créditos restantes: " + creditos);
+        return creditos;
+    }
+
+    // P:
+    private static void mostrarDiferenca(int valorPago, int valorEstimado) {
+        int diferenca = valorPago - valorEstimado;
+
+        if (diferenca < 0) {
+            System.out.println("Foram pagos " + (-diferenca) + " créditos a menos pela relíquia.");
+        } else if (diferenca > 0) {
+            System.out.println("Foram pagos " + diferenca + " créditos a mais pela relíquia.");
+        } else {
+            System.out.println("Foi pago exatamente o valor estimado da relíquia.");
+        }
+    }
+
+    // P:
+    private static int disputa(int posicao, int[] valores, int[] lanceComputador, boolean[] situacaoReliquia,
+            int creditos) {
+
+        System.out.println("Você escolheu a relíquia " + posicao);
+        System.out.println("Valor estimado: " + valores[posicao]);
+        System.out.println("Créditos " + creditos);
+
+        int meuLance;
+        do {
+            System.out.println("Qual é o seu lance?");
+            meuLance = tec.nextInt();
+
+            if (meuLance <= 0 || meuLance > creditos) {
+                System.out.println("Lance inválido! Informe um valor maior que 0 e no máximo " + creditos + ".");
+            }
+        } while (meuLance <= 0 || meuLance > creditos);
+
         totalDisputas++;
         situacaoReliquia[posicao] = true;
-        iniciarleilao(reliquias, lanceComputador, situacaoReliquia);
 
-    } else if (meuLance > lanceComputador[posicao]) {
-        System.out.println("Você venceu a disputa com um lance de " + meuLance);
-        System.out.println("O computador fez um lance de " + lanceComputador[posicao]);
+        if (meuLance <= lanceComputador[posicao]) {
+            System.out.println("O computador venceu a disputa com um lance de " + lanceComputador[posicao]);
 
-        creditosQuandoGanha(creditosiniciais, meuLance);
+            mostrarDiferenca(lanceComputador[posicao], valores[posicao]);
+            creditos = creditosQuandoPerde(creditos, meuLance);
 
-        totalVitorias++;
-        totalreliquiasadquiridas++;
-        situacaoReliquia[posicao] = true;
+        } else {
+            System.out.println("Você venceu a disputa com um lance de " + meuLance);
+            System.out.println("O computador fez um lance de " + lanceComputador[posicao]);
 
-        iniciarleilao(reliquias, lanceComputador, situacaoReliquia);
-    } 
+            mostrarDiferenca(meuLance, valores[posicao]);
+            creditos = creditosQuandoGanha(creditos, meuLance);
 
+            totalVitorias++;
+            totalreliquiasadquiridas++;
 
+            patrimonioleilao = patrimonioleilao + valores[posicao];
+        }
 
-    // Aqui você pode adicionar a lógica para comparar os lances e determinar o vencedor da disputa
-    
-}
+        return creditos;
+    }
 
-// ESBOÇO DA TELA DE SAÍDA DO LEILÃO
+    // ESBOÇO DA TELA DE SAÍDA DO LEILÃO
 
-static void exibirResumoFinal() {
+    static void exibirResumoFinal() {
         double percentualVitorias = 0;
 
         if (totalDisputas > 0) {
@@ -191,46 +227,39 @@ static void exibirResumoFinal() {
         System.out.println("Relíquias adquiridas pelo participante: " + totalreliquiasadquiridas);
         System.out.println("Percentual de disputas vencidas: " + percentualVitorias + "%");
         System.out.println("Maior patrimônio em um leilão: " + maiorpatrimonio);
-        System.out.println("Leilões encerrados antes das " + totalDisputas
+        System.out.println("Leilões encerrados antes das " + disputas
                 + " disputas por falta de créditos: " + leiloesencerradossemcreditos);
         System.out.println("Jogo encerrado. Obrigado por participar!");
     }
 
-public static void main(String[] args) {
-    TRABALHO exetraba = new TRABALHO();
-    int opcao = 0;
+    public static void main(String[] args) {
+        int opcao = 0;
+        int valores[] = new int[reliquias];
+        int lanceComputador[] = new int[reliquias];
+        boolean situacaoReliquia[] = new boolean[reliquias];
 
-    int reliquias[] = new int[10];
-    int lanceComputador[] = new int[10];
-    boolean situacaoReliquia[] = new boolean[10];
+        // A: Tela de início do jogo, aqui você escolhe se quer começar a jogar ou não
+        do {
+            System.out.println("\n");
+            System.out.println("BEM VINDO AO JOGO DO LEILÃO");
+            System.out.println("------------------");
+            System.out.println("1- Iniciar leilão");
+            System.out.println("2- Encerrar jogo");
+            System.out.println("Escolha sua opção:");
+            opcao = tec.nextInt();
 
+            // P: chamada dos subprogramas que podem ser usados a depender do numero que o
+            // jogador digitar acima
+            switch (opcao) {
+                case 1:
+                    iniciarleilao(valores, lanceComputador, situacaoReliquia);
+                    break;
 
-    int reliquiasMinhas = 0;
-    int reliquiasMaq = 0;
+                case 2:
+                    exibirResumoFinal();
+                    break;
+            }
 
-
-
-
- //A|P: Tela de início do jogo, aqui você escolhe se quer começar a jogar ou não   
-    do {
-        System.out.println("\n"); 
-        System.out.println("BEM VINDO AO JOGO DO LEILÃO");
-        System.out.println("------------------");
-        System.out.println("1- Iniciar leilão");
-        System.out.println("2- Encerrar jogo");
-        System.out.println("Escolha sua opção:");
-        opcao = tec.nextInt();
-
-        switch (opcao) {
-            case 1 :
-                exetraba.iniciarleilao(reliquias, lanceComputador, situacaoReliquia);
-                break;
-
-            case 2 : 
-                exetraba.exibirResumoFinal();
-                break;
-        }
-            
-    } while (opcao != 2);
-}
+        } while (opcao != 2);
+    }
 }
