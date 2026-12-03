@@ -11,7 +11,7 @@ import java.util.Scanner;
 // 	verificar se a rodada terminou(FEITO);
 // 	outros a critério do programador.
 
-public class TrabalhoProjetoFinal {
+public class TRABALHO {
 
     private static Scanner tec = new Scanner(System.in);
 
@@ -38,8 +38,7 @@ public class TrabalhoProjetoFinal {
 
     // ======================= SUBPROGRAMAS =======================
 
-    // P: Subprograma usado pra gerar um valor estimativo pra relíquia da rodada,
-    // seguindo a fórmula do enúnciado (int valor = (int)(Math.random() * 121) + 80)
+    // P: Subprograma usado pra gerar um valor estimativo pra relíquia da rodada, seguindo a fórmula do enúnciado (int valor = (int)(Math.random() * 121) + 80)
     private static void gerarValoresEstimados(int[] valores) {
         for (int i = 0; i < reliquias; i++) {
             int valor = (int) (Math.random() * 121) + 80;
@@ -47,8 +46,7 @@ public class TrabalhoProjetoFinal {
         }
     }
 
-    // P: Subprograma usado pra gerar um lance aleatório pelo computador, seguindo a
-    // fórmula do enúnciado (int lance = (int)(Math.random() * 131) + 20)
+    // P: Subprograma usado pra gerar um lance aleatório pelo computador, seguindo a fórmula do enúnciado (int lance = (int)(Math.random() * 131) + 20)
     private static void gerarLancesComputador(int[] lances) {
         for (int i = 0; i < reliquias; i++) {
             int lance = (int) (Math.random() * 131) + 20;
@@ -56,9 +54,7 @@ public class TrabalhoProjetoFinal {
         }
     }
 
-    // A: Subprograma pra começar um novo leilão, os créditos serão
-    // disponibilizados, os valores também serão gerados=e todas as relíquias
-    // começam disponíveis
+    // A: Subprograma pra começar um novo leilão, os créditos serão disponibilizados, os valores também serão gerados e todas as relíquias começam disponíveis
     private static int inicializacao(int[] valores, int[] lances, boolean[] situacaoReliquia) {
         gerarValoresEstimados(valores);
         gerarLancesComputador(lances);
@@ -70,8 +66,7 @@ public class TrabalhoProjetoFinal {
         return creditosiniciais;
     }
 
-    // A: Subprograma pra verificar se a relíquia ainda está disponível, além de
-    // estipular o valor estimado
+    // A: Subprograma pra verificar se a relíquia ainda está disponível, além de estipular o valor estimado
     static int escolherReliquia(int[] valores, boolean[] situacaoReliquia) {
         int posicao;
         boolean jaDisputada;
@@ -90,8 +85,7 @@ public class TrabalhoProjetoFinal {
         return posicao;
     }
 
-    // A: subprograma que verifica se o leilão terminou (5 disputas feitas OU
-    // créditos zerados).
+    // A: subprograma que verifica se o leilão terminou (5 disputas feitas OU créditos zerados).
     private static boolean rodadaTerminou(int rodadas, int creditos) {
         return rodadas >= disputas || creditos == 0;
     }
@@ -155,7 +149,7 @@ public class TrabalhoProjetoFinal {
         return creditos;
     }
 
-    // P:
+    // A:
     private static void mostrarDiferenca(int valorPago, int valorEstimado) {
         int diferenca = valorPago - valorEstimado;
 
@@ -211,7 +205,7 @@ public class TrabalhoProjetoFinal {
         return creditos;
     }
 
-    // ESBOÇO DA TELA DE SAÍDA DO LEILÃO
+    // A/P: ESBOÇO DA TELA DE SAÍDA DO LEILÃO
 
     static void exibirResumoFinal() {
         double percentualVitorias = 0;
@@ -238,7 +232,7 @@ public class TrabalhoProjetoFinal {
         int lanceComputador[] = new int[reliquias];
         boolean situacaoReliquia[] = new boolean[reliquias];
 
-        // A: Tela de início do jogo, aqui você escolhe se quer começar a jogar ou não
+        // A/P: Tela de início do jogo, aqui você escolhe se quer começar a jogar ou não
         do {
             System.out.println("\n");
             System.out.println("BEM VINDO AO JOGO DO LEILÃO");
@@ -248,8 +242,7 @@ public class TrabalhoProjetoFinal {
             System.out.println("Escolha sua opção:");
             opcao = tec.nextInt();
 
-            // P: chamada dos subprogramas que podem ser usados a depender do numero que o
-            // jogador digitar acima
+            // A/P: chamada dos subprogramas que podem ser usados a depender do numero que o jogador digitar acima
             switch (opcao) {
                 case 1:
                     iniciarleilao(valores, lanceComputador, situacaoReliquia);
